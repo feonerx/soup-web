@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous">
+  <link href="../css/solution.css" rel="stylesheet">
+  <title>Track my order</title>
+  <style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f8f8;
+  text-align: center;
+  padding: 50px;
+}
+
+/* Timeline container */
+.tracker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 80%;
+  margin: auto;
+  position: relative;
+}
+
+/* The straight line */
+.tracker::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 5px;
+  background: #ddd;
+  z-index: -1;
+}
+
+/* Animated progress line */
+.progress-line {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  height: 5px;
+  background: #4caf50;
+  z-index: -1;
+  animation: growLine 3s forwards;
+}
+
+/* Steps */
+.step {
+  background: white;
+  padding: 10px;
+  border-radius: 50%;
+  border: 3px solid #ddd;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  position: relative;
+}
+
+/* Completed step */
+.step.completed {
+  border-color: #4caf50;
+  background: #4caf50;
+  color: white;
+}
+
+/* Labels */
+.label {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+@keyframes growLine {
+  from { width: 0%; }
+  to { width: 80%; } /* Goes to customer */
+}
+</style>
+</head>
+<body>
+
+<h2>Order Tracking</h2>
+<p>Your order is on the way! 🚚</p>
+
+<div class="tracker">
+  <div>
+    <div class="step completed">👨‍🍳</div>
+    <div class="label">Chef</div>
+  </div>
+  
+  <div>
+    <div class="step" id="deliveryStep">🚚</div>
+    <div class="label">Delivery</div>
+  </div>
+  
+  <div>
+    <div class="step" id="customerStep">👤</div>
+    <div class="label">Customer</div>
+  </div>
+
+  <div class="progress-line" id="progressLine"></div>
+</div>
+
+<script>
+// Simulate automatic status update from system
+let orderStatus = "delivery"; // Options: chef, delivery, customer
+
+function updateTracker(status) {
+  if (status === "chef") {
+    document.getElementById("progressLine").style.width = "0%";
+  } 
+  else if (status === "delivery") {
+    document.getElementById("deliveryStep").classList.add("completed");
+    document.getElementById("progressLine").style.width = "40%";
+  } 
+  else if (status === "customer") {
+    document.getElementById("deliveryStep").classList.add("completed");
+    document.getElementById("customerStep").classList.add("completed");
+    document.getElementById("progressLine").style.width = "80%";
+  }
+}
+
+// Auto update tracker
+setTimeout(() => updateTracker("delivery"), 2000);
+setTimeout(() => updateTracker("customer"), 5000);
+</script>
+
+</body>
+</html>

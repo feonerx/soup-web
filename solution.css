@@ -1,0 +1,75 @@
+
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.content {
+  max-width: 900px;
+  margin: auto;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.bi-cart {
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;  /* smooth hover effect */
+}
+
+.bi-cart:hover {
+  fill: #51731c;        /* darker olive on hover */
+  transform: scale(1.1); /* slightly grow */
+}
+.btn-outline-secondary:hover {
+    background-color: #6B8E23;
+    color: white;
+}
+.btn-outline-success:hover {
+    background-color: #5C4033;
+    color: white;
+}
+
+.form-signin {
+  max-width: 400px;  /* limits form width */
+  width: 100%;       /* responsive */
+  margin: auto;      /* center horizontally */
+  padding: 15px;     /* optional padding inside form */
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+.icon-square {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+}
+
+.profile-img {
+  border-radius: 50%;
+  height: 100px;
+}
+.top-sales-header {
+  display: block;
+  max-width: 100px; /* adjust size */
+  height: auto;
+}
+
+.btn-primary {
+   background-color: #FF7518; /* earthy green */
+    border-color: #FF7518;
+}
+
+.btn-primary:hover {
+   background-color:#FF7518; /* slightly darker earthy green for hover */
+    border-color: #FF7518;
+}

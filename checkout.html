@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Cakefeoner</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  .remove-btn:hover {
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="container mt-5">
+  <div class="row g-5">
+    <!-- Cart -->
+    <div class="col-md-5 order-md-last">
+      <h4 class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-primary">Your cart</span>
+        <span class="badge bg-primary rounded-pill" id="cart-count">0</span>
+      </h4>
+      <ul class="list-group mb-3" id="cart-items"></ul>
+      <li class="list-group-item d-flex justify-content-between">
+        <span>Total</span>
+        <strong id="cart-total">0</strong>
+      </li>
+      <button class="btn btn-danger w-100 mt-2" id="clear-cart">Clear Cart</button>
+    </div>
+
+    <!-- Billing form -->
+    <div class="col-md-7">
+      <h4 class="mb-3">Billing address</h4>
+      <form id="checkout-form" novalidate>
+        <div class="mb-3">
+          <label for="name">Full name</label>
+          <input type="text" class="form-control" id="name" required>
+          <div class="invalid-feedback">Please enter your full name.</div>
+        </div>
+        <div class="mb-3">
+          <label for="email">Email</label>
+          <input type="email" class="form-control" id="email">
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+        <div class="mb-3">
+          <label for="address">Address</label>
+          <input type="text" class="form-control" id="address" required>
+          <div class="invalid-feedback">Please enter your address.</div>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">Continue to checkout</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Load cart from localStorage or initialize empty array
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const cartItems = document.getElementById('cart-items');
+  const cartTotal = document.getElementById('cart-total');
+  const cartCountBadge = document.getElementById('cart-count');
+  const clearCartBtn = document.getElementById('clear-cart');
+
+  // Each item is fixed at 3L
+  cart.forEach(item => item.quantity = 3);
+
+  // Render cart
+  function renderCart(){
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach((item, i) => {
+      const itemTotal = item.price * item.quantity; // Price × 3L
+      total += itemTotal;
+      const li = document.createElement('li');
+      li.className = 'list-group-item d-flex justify-content-between align-items-center';
+      li.innerHTML = `
+        <div>
+          <h6 class="my-0">${item.name} (3L)</h6>
+          <small class="text-body-secondary">₦${item.price.toLocaleString()} × 3L</small>
+        </div>
+        <span>₦${itemTotal.toLocaleString()}</span>
+        <button class="btn btn-sm btn-danger remove-btn" data-index="${i}">Remove</button>
+      `;
+      cartItems.appendChild(li);
+    });
+    cartTotal.textContent = `₦${total.toLocaleString()}`;
+    cartCountBadge.textContent = cart.length;
+    localStorage.setItem('cart', JSON.stringify(cart));
+  }
+
+  // Remove item
+  cartItems.addEventListener('click', e => {
+    if(e.target.classList.contains('remove-btn')){
+      const index = e.target.dataset.index;
+      cart.splice(index,1);
+      renderCart();
+    }
+  });
+
+  // Clear cart
+  clearCartBtn.addEventListener('click', () => {
+    cart = [];
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  });
+
+  // Initial render
+  renderCart();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

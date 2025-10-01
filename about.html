@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <link href="./css/solution.css" rel="stylesheet">
+</head>
+
+<body>
+ <section>
+  <header class="p-3" style="background-color: #fffdd0;">
+  <div class="container-fluid">
+    <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+      <a href="/" class="d-flex align-items-center mb-2 mb-lg-0" style="color: #5C4033; text-decoration: none;">
+        <h2>Cakefeoner</h2>
+        </svg>
+      </a>
+      <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+        <li><a href="./index.html" class="nav-link px-2" style="color: #5C4033;">Home</a></li>
+        <li><a href="./about.html" class="nav-link px-2" style="color: #5C4033;">About</a></li>
+        <li><a href="./soup/stew.html" class="nav-link px-2" style="color: #5C4033;">Soup/Stew</a></li>
+        <li><a href="./blog.html" class="nav-link px-2" style="color: #5C4033;">Blog</a></li>
+        <li><a href="./myorder.html" class="nav-link px-2" style="color: #5C4033;">My Order</a></li>
+      </ul>
+      <div class="text-end position-relative">
+        <a href="./checkout.html" style="position: relative; display: inline-block;">  
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16" style="color: #6B8E23;">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+          </svg>
+          <span id="cart-count" style="
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #FF7518;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+          ">0</span>
+        </a> 
+        <button type="button" class="btn" style="border: 1px solid #5C4033; color: #5C4033; background-color: transparent;" onclick="location.href='login.html'">Login</button>
+        <button type="button" class="btn" style="background-color: #d2b48c; border: none; color: #5C4033;" onclick="location.href='signup.html'">Sign-up</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script src="./cart.js"></script>
+
+  <div style="background-color: #FFFDD0;">
+    <div class="container mt-5">
+      <div class="row flex-lg-row-reverse align-items-center g-5 pt-5">
+        <div class="col-10 col-sm-8 col-lg-6">
+          <img src="./images/aboutus.png"class="d-block mx-lg-auto img-fluid" alt="Bootstrap Themes" height="100" loading="lazy">
+        </div>
+        <div class="col-lg-6">
+          <h1 class="display-5 fw-bold lh-1 mb-3" style="color: #5C4033;">
+            <span style="color:#FF7518"> ABOUT</span> US
+          </h1>
+          <p class="lead">The first on-demand soup and stew on demand start-up in Nigeria</p>
+          <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <button type="button" class="btn btn-lg px-4 me-md-2" style="background-color: #6B8E23; border: none; color: white;" onclick="location.href='soup/stew.html'">ORDER NOW</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ </section>
+ <section id="about-cakefeoner"class="container mt-5"  >
+  <h2 style="	color:#6B8E23;">About Cakefeoner</h2>
+  <p>Welcome to Cakefeoner — where the rich flavors of traditional soups meet modern convenience!</p>
+  
+  <p>At Cakefeoner, we understand that nothing beats a warm, homemade bowl of soup to brighten your day and satisfy your cravings. Whether it’s the hearty Egusi, the aromatic Banga soup, or a savory stew, our mission is to bring these authentic tastes straight from passionate local chefs and restaurants right to your doorstep.</p>
+  
+  <p>What makes Cakefeoner different? It’s our innovative “Uber for Soup” model — a platform designed not just for customers, but also for talented chefs and restaurants. Here’s how it works:</p>
+  
+  <ul>
+    <li><strong>For Soup Lovers:</strong> When you place an order, our smart system instantly connects you to the chef or restaurant nearest to you who can prepare your chosen soup. This means faster delivery, fresher meals, and a truly local dining experience — all from the comfort of your home or office.</li>
+    <li><strong>For Chefs and Restaurants:</strong> Cakefeoner provides a unique opportunity for local cooks and eateries to grow their businesses by reaching more customers. By registering with us, chefs and restaurants can showcase their specialties, manage orders easily, and build a loyal customer base without worrying about logistics or marketing.</li>
+  </ul>
+  
+  <p>Our platform is built on community and quality. We carefully vet all chefs and restaurants to ensure the highest standards of hygiene and food preparation, so you can trust that every bowl is made with care, love, and the freshest ingredients.</p>
+  
+  <p>Beyond delivering delicious soup, Cakefeoner is about supporting local culinary talent and promoting the rich food culture of Port Harcourt. We believe that good food brings people together, and we’re proud to be part of that connection.</p>
+  
+  <h3>What Our Customers Say</h3>
+  <blockquote>
+    <p>“I love how fast and fresh my Egusi soup arrives every time. It tastes just like my mother’s cooking!”</p>
+    <footer>— Chinedu A.</footer>
+  </blockquote>
+  
+  <blockquote>
+    <p>“Being a local chef, Cakefeoner has given me a platform to share my passion with so many people. It’s changed my business!”</p>
+    <footer>— Chef Ngozi</footer>
+  </blockquote>
+  
+  <blockquote>
+    <p>“The ease of ordering and the quality of the soups keep me coming back. This is truly the future of food delivery.”</p>
+    <footer>— Ada M.</footer>
+  </blockquote>
+  
+  <h3>Our Values</h3>
+  <ul>
+    <li><strong>Quality First:</strong> Every soup is prepared with fresh, authentic ingredients to ensure top taste and nutrition.</li>
+    <li><strong>Community Driven:</strong> We empower local chefs and restaurants, supporting entrepreneurship and culture.</li>
+    <li><strong>Convenience:</strong> Our smart matching system guarantees fast, reliable delivery from the nearest chef to your doorstep.</li>
+    <li><strong>Customer Focus:</strong> Your satisfaction is our priority, and we continuously improve based on your feedback.</li>
+  </ul>
+  
+  <h3>Join the Cakefeoner Family!</h3>
+  <p>Are you a soup lover ready to taste authentic, delicious meals delivered quickly? Or a chef or restaurant eager to grow your customer base and share your culinary expertise? Cakefeoner welcomes you!</p>
+  
+  <ul>
+    <li><strong>Order your favorite soup today</strong> and enjoy the freshest meals delivered to you anywhere in Port Harcourt.</li>
+    <li><strong>Register as a chef or restaurant</strong> to join our growing community and start serving soup lovers near you.</li>
+  </ul>
+  
+  <p>Experience tradition, quality, and convenience all in one place. Let’s bring people together — one bowl at a time.</p>
+  
+  <p><strong>Get started with Cakefeoner now!</strong></p>
+ </section>
+   </div>
+   <section id="footer" style="background-color: #fffdd0;">
+      <div class="container mt-5">
+        <footer class="py-5">
+          <div class="row">
+            <div class="col-6 col-md-2 mb-3">
+              <h5>Section</h5>
+               <ul class="nav flex-column">
+                  <li class="nav-item mb-2">
+                   <a href="./index.html"class="nav-link p-0 text-body-secondary">Home</a>
+                  </li>
+                  <li class="nav-item mb-2">
+                   <a href="./about.html"class="nav-link p-0 text-body-secondary">About</a>
+                  </li>
+                   <li class="nav-item mb-2">
+                     <a href="./soup/stew.html"class="nav-link p-0 text-body-secondary">Soup/Stew</a>
+                   </li>
+                   <li class="nav-item mb-2">
+                     <a href="./blog.html"class="nav-link p-0 text-body-secondary">Blog</a>
+                   </li>
+               </ul>
+            </div>
+            <div class="col-md-5 offset-md-1 mb-3">
+              <form> <h5>Subscribe to our newsletter</h5> 
+               <p>Monthly digest of what's new and exciting from us.</p> 
+               <div class="d-flex flex-column flex-sm-row w-100 gap-2"> 
+                 <label for="newsletter1" class="visually-hidden">Email address</label>
+                  <input id="newsletter1" type="email" class="form-control" placeholder="Email address"> 
+                  <button class="btn btn-primary" type="button" >Subscribe</button> 
+               </div>
+              </form> 
+            </div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
+            <p>© 2025 Company, Inc. All rights reserved.</p> 
+            <ul class="list-unstyled d-flex"> 
+             <li class="ms-3">
+               <a class="link-body-emphasis" href="#" aria-label="Instagram">
+                 <svg class="bi" width="24" height="24"><use xlink:href="#instagram"></use></svg>
+               </a>
+             </li> 
+             <li class="ms-3">
+               <a class="link-body-emphasis" href="#" aria-label="Facebook">
+                 <svg class="bi" width="24" height="24" aria-hidden="true">
+                   <use xlink:href="#facebook"></use>
+                 </svg>
+               </a>
+             </li> 
+            </ul> 
+          </div> 
+        </footer>
+      </div>
+ </section>
+</body>
+
+</html>

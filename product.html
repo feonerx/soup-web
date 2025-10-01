@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product - Cakefeoner</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body { color: #5C4033; }
+  .btn-primary { background-color: #6B8E23; border: none; }
+  .btn-primary:hover { background-color: #5C7030; }
+  #chat-messages { max-height: 200px; overflow-y: auto; background: #f7f7f0; padding: 10px; border-radius: 5px; margin-bottom: 10px; }
+  #chat-messages div { margin-bottom: 5px; }
+  #product-img { max-width: 100%; height: 350px; object-fit: cover; border-radius: 10px; }
+  #cart-badge { position: absolute; top: -5px; right: -10px; background: orange; color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.8rem; }
+  .review-section {
+    margin-top: 20px;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.review-section {
+    margin-top: 30px;
+    padding: 15px;
+    background: #f8f8f8;
+    border-radius: 8px;
+}
+
+.star-rating {
+    direction: rtl; /* Reverse stars order */
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 10px;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    font-size: 2rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.star-rating input:checked ~ label {
+    color: gold;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: gold;
+}
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 100px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    background: #ff6600;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e55b00;
+}
+
+</style>
+</head>
+<body>
+<header class="p-3" style="background-color: #fffdd0;">
+  <div class="container-fluid">
+    <div class="d-flex flex-wrap align-items-center justify-content-between">
+      <a href="/" class="d-flex align-items-center mb-2 mb-lg-0" style="color: #5C4033; text-decoration: none;">
+        <h2>Cakefeoner</h2>
+      </a>
+      <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+        <li><a href="./index.html" class="nav-link px-2" style="color: #5C4033;">Home</a></li>
+        <li><a href="./about.html" class="nav-link px-2" style="color: #5C4033;">About</a></li>
+        <li><a href="./soup/stew.html" class="nav-link px-2" style="color: #5C4033;">Soup/Stew</a></li>
+        <li><a href="./blog.html" class="nav-link px-2" style="color: #5C4033;">Blog</a></li>
+        <li><a href="./myorder.html" class="nav-link px-2" style="color: #5C4033;">My Order</a></li>
+      </ul>
+      <div class="text-end position-relative">
+        <a href="./checkout.html" class="me-2 position-relative">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+            class="bi bi-cart" viewBox="0 0 16 16" style="color: #6B8E23;">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+          </svg>
+          <span id="cart-count" style="
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #FF7518;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+          ">0</span>
+        </a>
+        <button type="button" class="btn btn-outline-secondary me-2" onclick="location.href='./login.html'">Login</button>
+        <button type="button" class="btn" style="background-color: #d2b48c; border: none; color: #5C4033;"
+          onclick="location.href='./signup.html'">Sign-up</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container mt-5">
+  <a href="./index.html" class="btn btn-outline-secondary mb-4" style="color:#5C4033; border-color:#6B8E23;">&larr; Back</a>
+
+  <div class="row">
+    <div class="col-md-6">
+      <img id="product-image" src="./images/banga.png" class="img-fluid rounded shadow-sm" alt="Product">
+    </div>
+    <div class="col-md-6">
+      <h2 id="product-name"></h2>
+      <p id="product-desc"></p>
+      <p class="fw-bold">Price: ₦<span id="product-price"></span></p>
+
+      <h5>Choose option:</h5>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="option" id="option-fish" value="Fish">
+        <label class="form-check-label" for="option-fish">Fish</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="option" id="option-meat" value="Meat">
+        <label class="form-check-label" for="option-meat">Meat</label>
+      </div>
+
+      <div class="mt-2">
+        <label for="product-quantity">Quantity (L): </label>
+        <input type="number" id="product-quantity" class="form-control d-inline-block" value="3" min="3" max="3" readonly style="width: 80px;">
+      </div>
+
+      <button id="add-to-cart" class="btn btn-primary mt-3">Add to Cart</button>
+
+      <h5 class="mt-4">Chat with the Chef</h5>
+      <div id="chat-messages"></div>
+      <div class="input-group mb-3">
+        <input type="text" id="chat-input" class="form-control" placeholder="Type a message">
+        <button class="btn btn-primary" id="send-chat">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const cardData = [
+  { image: "./images/banga.png", name: "Banga Soup", desc: "Delicious, freshly made Banga soup with rich spices and tender meat.", price: 3500 },
+  { image: "./images/egusi.png", name: "Egusi Soup", desc: "Creamy Egusi soup made with ground melon seeds and vegetables.", price: 3000 },
+  { image: "./images/stew.png", name: "Tomato Stew", desc: "Hearty Nigerian stew with tender meat and flavorful sauce.", price: 3200 },
+  { image: "./images/fishsoup.png", name: "Fish Soup", desc: "Savory fish soup with spices and fresh vegetables.", price: 4000 },
+  { image: "./images/chickenstew.png", name: "Chicken Stew", desc: "Spicy chicken stew perfect for rice or yam.", price: 3500 },
+  { image: "./images/okrasoup.png", name: "Okra Soup", desc: "Thick and hearty Okra soup with assorted meat.", price: 3000 }
+];
+
+const urlParams = new URLSearchParams(window.location.search);
+const productName = decodeURIComponent(urlParams.get('name'));
+const product = cardData.find(p => p.name === productName);
+
+if (product) {
+  document.getElementById('product-img').src = product.image;  // ✅ fixed id
+  document.getElementById('product-name').textContent = product.name;
+  document.getElementById('product-desc').textContent = product.desc;
+  document.getElementById('product-price').textContent = product.price.toLocaleString();
+} else {
+  document.querySelector('.container').innerHTML = "<p class='text-danger'>Product not found.</p>";
+}
+
+// Add to Cart click
+document.getElementById('add-to-cart').addEventListener('click', () => {
+  if (!product) return;
+
+  const selectedOption = document.querySelector('input[name="option"]:checked');
+  if (!selectedOption) {
+    alert("Please select Fish or Meat option!");
+    return;
+  }
+
+  const option = selectedOption.value;
+  const quantity = parseInt(document.getElementById('product-quantity').value, 10); // ✅ use quantity input
+
+  addToCart({
+    name: product.name,
+    price: product.price,
+    option: option,
+    quantity: quantity,
+    img: product.image
+  });
+
+  alert(`${product.name} (${option}, ${quantity}L) added to cart!`);
+  updateCartBadge();
+});
+
+
+// Chat system (unchanged)
+const chatMessages = document.getElementById('chat-messages');
+const chatInput = document.getElementById('chat-input');
+const sendChatBtn = document.getElementById('send-chat');
+let chatLog = JSON.parse(localStorage.getItem('chat_' + (product?.name || "unknown"))) || [];
+
+function renderChat(){
+  chatMessages.innerHTML = '';
+  chatLog.forEach(msg => {
+    const div = document.createElement('div');
+    div.textContent = msg;
+    chatMessages.appendChild(div);
+  });
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+sendChatBtn.addEventListener('click', () => {
+  const message = chatInput.value.trim();
+  if(message){
+    chatLog.push("You: " + message);
+    chatLog.push("Chef: Got it!");
+    localStorage.setItem('chat_' + product.name, JSON.stringify(chatLog));
+    chatInput.value = '';
+    renderChat();
+  }
+});
+
+updateCartBadge();
+renderChat();
+</script>
+
+<script src="./cart.js"></script>
+<div class="review-section">
+    <h3>Leave a Review</h3>
+    <form id="review-form">
+        <!-- Star Rating -->
+        <div class="star-rating">
+            <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="5 stars">★</label>
+            <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 stars">★</label>
+            <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 stars">★</label>
+            <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 stars">★</label>
+            <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 star">★</label>
+        </div>
+
+        <!-- Comment Box -->
+        <textarea id="comment" name="comment" rows="6" placeholder="Write your comment here..."></textarea>
+
+        <!-- Submit Button -->
+        <button type="submit">Submit Review</button>
+    </form>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <section id="footer" style="background-color: #fffdd0;">
+      <div class="container mt-5">
+        <footer class="py-5">
+          <div class="row">
+            <div class="col-6 col-md-2 mb-3">
+              <h5>Section</h5>
+               <ul class="nav flex-column">
+                  <li class="nav-item mb-2">
+                   <a href="./index.html"class="nav-link p-0 text-body-secondary">Home</a>
+                  </li>
+                  <li class="nav-item mb-2">
+                   <a href="./about.html"class="nav-link p-0 text-body-secondary">About</a>
+                  </li>
+                   <li class="nav-item mb-2">
+                     <a href="./soup/stew.html"class="nav-link p-0 text-body-secondary">Soup/Stew</a>
+                   </li>
+                   <li class="nav-item mb-2">
+                     <a href="./blog.html"class="nav-link p-0 text-body-secondary">Blog</a>
+                   </li>
+               </ul>
+            </div>
+            <div class="col-md-5 offset-md-1 mb-3">
+              <form> <h5>Subscribe to our newsletter</h5> 
+               <p>Monthly digest of what's new and exciting from us.</p> 
+               <div class="d-flex flex-column flex-sm-row w-100 gap-2"> 
+                 <label for="newsletter1" class="visually-hidden">Email address</label>
+                  <input id="newsletter1" type="email" class="form-control" placeholder="Email address"> 
+                  <button class="btn btn-primary" type="button" >Subscribe</button> 
+               </div>
+              </form> 
+            </div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
+            <p>© 2025 Company, Inc. All rights reserved.</p> 
+            <ul class="list-unstyled d-flex"> 
+             <li class="ms-3">
+               <a class="link-body-emphasis" href="#" aria-label="Instagram">
+                 <svg class="bi" width="24" height="24"><use xlink:href="#instagram"></use></svg>
+               </a>
+             </li> 
+             <li class="ms-3">
+               <a class="link-body-emphasis" href="#" aria-label="Facebook">
+                 <svg class="bi" width="24" height="24" aria-hidden="true">
+                   <use xlink:href="#facebook"></use>
+                 </svg>
+               </a>
+             </li> 
+            </ul> 
+          </div> 
+        </footer>
+      </div>
+ </section>
+</body>
+
+</html>

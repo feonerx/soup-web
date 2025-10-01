@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the health benefits of Banga Soup, a nutrient-rich West African delicacy.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="./css/solution.css" rel="stylesheet">
+  <title>Cakefeoner Dashboard</title>
+  <style>
+    #cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: #FF7518;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 7px;
+      font-size: 0.8rem;
+    }
+    #cart-items {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="p-3" style="background-color: #fffdd0;">
+    <div class="container-fluid">
+      <div class="d-flex flex-wrap align-items-center justify-content-between">
+        <a href="/" class="d-flex align-items-center mb-2 mb-lg-0" style="color: #5C4033; text-decoration: none;">
+          <h2>Cakefeoner</h2>
+        </a>
+        <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+          <li><a href="./index.html" class="nav-link px-2" style="color: #5C4033;">Home</a></li>
+          <li><a href="./about.html" class="nav-link px-2" style="color: #5C4033;">About</a></li>
+          <li><a href="./soup/stew.html" class="nav-link px-2" style="color: #5C4033;">Soup/Stew</a></li>
+          <li><a href="./myorder.html" class="nav-link px-2" style="color: #5C4033;">My Order</a></li>
+        </ul>
+        <div class="text-end position-relative">
+          <a href="./checkout.html" class="me-2 position-relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+              class="bi bi-cart" viewBox="0 0 16 16" style="color: #6B8E23;">
+              <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+            </svg>
+            <span id="cart-count" style="
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #FF7518;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+          ">0</span>
+          </a>
+          <button type="button" class="btn btn-outline-secondary me-2" onclick="location.href='./login.html'">Login</button>
+          <button type="button" class="btn" style="background-color: #d2b48c; border: none; color: #5C4033;"
+            onclick="location.href='./signup.html'">Sign-up</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div style="background-color: #FFFDD0;">
+    <div class="container mt-5">
+      <div class="row flex-lg-row-reverse align-items-center g-5 pt-5">
+        <div class="col-10 col-sm-8 col-lg-6">
+          <img src="./images/banga.png" class="d-block mx-lg-auto img-fluid" alt="Soup" height="100" loading="lazy">
+        </div>
+        <div class="col-lg-6">
+          <h1 class="display-5 fw-bold lh-1 mb-3" style="color: #5C4033;">
+            WE <span style="color:#FF7518">DELIVER</span> YOUR FAVOURITE BOWL OF
+            <span style="color: #FF7518;">SOUP</span> AND <span style="color: #FF7518">STEW</span>
+          </h1>
+          <p class="lead">The first on-demand soup and stew start-up in Nigeria</p>
+          <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <button type="button" class="btn btn-lg px-4 me-md-2" style="background-color: #6B8E23; border: none; color: white;"
+              onclick="location.href='soup/stew.html'">ORDER NOW</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Sales Banner -->
+  <section>
+    <div class="top-sales-header">
+      <img src="./images/top sales.png" alt="top sales" style="height: 300px;">
+    </div>
+  </section>
+
+  <!-- Soup/Stew Cards Section -->
+  <section>
+    <div class="container p-5">
+      <div class="row" id="cards-container">
+        <!-- Cards generated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="position-fixed top-0 end-0 p-3" style="width:300px; z-index:999; display:none; background:#fffdd0; border:1px solid #5C4033;">
+    <h5>Cart</h5>
+    <ul id="cart-items" style="list-style:none; padding:0;"></ul>
+    <div class="d-flex justify-content-between mt-2">
+      <strong>Total:</strong>
+      <span id="cart-total">0</span>
+    </div>
+    <button id="clear-cart" class="btn btn-danger btn-sm mt-2 w-100">Clear Cart</button>
+  </div>
+
+  <!-- Load product cards dynamically -->
+
+  <!-- Load shared cart logic first -->
+<script src="./cart.js"></script>
+<script>
+  const cardData = [
+    { img: "./images/banga.png", name: "Banga Soup", desc: "Delicious, freshly made Banga soup with rich spices and tender meat.", price: 3500, ready: "9 mins" },
+    { img: "./images/egusi.png", name: "Egusi Soup", desc: "Creamy Egusi soup made with ground melon seeds and vegetables.", price: 3000, ready: "7 mins" },
+    { img: "./images/stew.png", name: "Tomato Stew", desc: "Hearty Nigerian stew with tender meat and flavorful sauce.", price: 3200, ready: "8 mins" },
+    { img: "./images/fishsoup.png", name: "Fish Soup", desc: "Savory fish soup with spices and fresh vegetables.", price: 4000, ready: "10 mins" },
+    { img: "./images/chickenstew.png", name: "Chicken Stew", desc: "Spicy chicken stew perfect for rice or yam.", price: 3500, ready: "9 mins" },
+    { img: "./images/okrasoup.png", name: "Okra Soup", desc: "Thick and hearty Okra soup with assorted meat.", price: 3000, ready: "8 mins" }
+  ];
+
+  const container = document.getElementById('cards-container');
+
+  cardData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'col-md-4 mb-4';
+    card.innerHTML = `
+      <div class="card shadow-sm">
+        <img src="${item.img}" class="card-img-top" alt="${item.name}" style="height: 200px; object-fit: cover;">
+        <div class="card-body">
+          <p class="card-text">${item.desc}</p>
+          <p class="fw-bold" style="color: #5C4033; font-size: 1.2rem;">Price: ₦${item.price.toLocaleString()}</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="btn-group">
+              <button class="btn btn-sm btn-outline-secondary btn-view" data-name="${item.name}" data-price="${item.price}" data-image="${item.img}">View</button>
+              <button class="btn btn-sm btn-outline-secondary add-to-cart" data-name="${item.name}" data-price="${item.price}" data-image="${item.img}">Add to Cart</button>
+            </div>
+            <small class="text-body-secondary">Ready in ${item.ready}</small>
+          </div>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  // Event Delegation for buttons
+  container.addEventListener('click', function(e) {
+    if (e.target.classList.contains('add-to-cart')) {
+      const name = e.target.dataset.name;
+      const price = parseInt(e.target.dataset.price);
+      const image = e.target.dataset.image;
+      addToCart(name, price, image, 1); // Always add 1 unit
+    }
+    if (e.target.classList.contains('btn-view')) {
+      const name = encodeURIComponent(e.target.dataset.name);
+      const price = encodeURIComponent(e.target.dataset.price);
+      const image = encodeURIComponent(e.target.dataset.image);
+      window.location.href = `product.html?name=${name}&price=${price}&image=${image}`;
+    }
+  });
+</script>
+
+   <!-- Testimonial -->
+ <section id="testimonial">
+     <div class="container mt-5">
+          <!-- START THE FEATURETTES -->
+        <hr class="featurette-divider">
+          <div class="row featurette">
+            <div class="col-md-7"> 
+              <h3 class="featurette-heading fw-normal lh-1">
+               <span style="font-weight: 800; font-size: 2rem; color: #6B8E23;"> Free delivery</span>, anywhere in Port Harcourt — fresh, fast, and right to your door.
+              </h3>
+            </div>
+            <div class="col-md-5">
+              <img src="./images/free_delivery_500x500.png" 
+               class="featurette-image img-fluid mx-auto" 
+               alt="Free Delivery Animation" 
+               width="500" height="500" 
+              style="object-fit: contain;">
+            </div>
+          </div>
+              <hr class="featurette-divider">
+                <div class="row featurette">
+                <!-- Image on the left -->
+                  <div class="col-md-5 order-md-1">
+                    <img src="./images/Fresh Soup Ingredients on Yellow Background.png" 
+                       class="featurette-image img-fluid mx-auto" 
+                       alt="Free Delivery Animation" 
+                       width="500" height="500" 
+                      style="object-fit: contain;">
+                  </div>
+ 
+                  <!-- Text on the right -->
+                  <div class="col-md-7 order-md-2"> 
+                    <h3 class="featurette-heading fw-normal lh-1">
+                        We cook with only the<span style="font-weight: 800; font-size: 2rem; color: #6B8E23;"> freshest ingredients </span>  — straight from local markets to your plate.
+                    </h3>
+                  </div>
+                </div>
+
+              <!-- /END THE FEATURETTES -->
+     </div>           
+ </section>
+ <section >
+        <div class="row text-center mt-5">
+   <!-- First column -->
+   <div class="col-lg-4">
+     <div class="circle-wrapper" style="position: relative; width: 140px; height: 140px; margin: auto;">
+       <!-- Outer brown circle -->
+       <div style="background-color: #5C4033; border-radius: 50%; width: 140px; height: 140px; position: absolute; top: 5px; left: 5px; z-index: 1;"></div>
+       
+       <!-- Inner cream circle with image -->
+       <div style="background-color: #fffdd0; border-radius: 50%; width: 130px; height: 130px; position: absolute; top: 0; left: 0; z-index: 2; overflow: hidden;">
+         <img src="./images/chief.png" alt="Circle Image" style="width: 100%; height: 100%; object-fit: cover;">
+       </div>
+     </div>
+     <h2 class="fw-normal mt-3">Chief</h2>
+     <p>Join our team of talented chefs, set your own menu, and share your passion with food lovers across Port Harcourt</p>
+     <p><a class="btn" style="background-color: #d2b48c; color: #5C4033; border: none;" href="#">View details »</a></p>
+   </div>
+
+   <!-- Second column -->
+   <div class="col-lg-4">
+     <div class="circle-wrapper" style="position: relative; width: 140px; height: 140px; margin: auto;">
+       <div style="background-color: #5C4033; border-radius: 50%; width: 140px; height: 140px; position: absolute; top: 5px; left: 5px; z-index: 1;"></div>
+       <div style="background-color: #fffdd0; border-radius: 50%; width: 130px; height: 130px; position: absolute; top: 0; left: 0; z-index: 2; overflow: hidden;">
+         <img src="./images/rider.png" alt="Circle Image" style="width: 100%; height: 100%; object-fit: cover;">
+       </div>
+     </div>
+     <h2 class="fw-normal mt-3">Rider</h2>
+     <p>Become a delivery partner, earn on your own schedule, and bring delicious meals to happy customers across Port Harcourt</p>
+     <p><a class="btn" style="background-color: #d2b48c; color: #5C4033; border: none;" href="#">View details »</a></p>
+   </div>
+
+   <!-- Third column -->
+   <div class="col-lg-4">
+     <div class="circle-wrapper" style="position: relative; width: 140px; height: 140px; margin: auto;">
+      <div style="background-color: #5C4033; border-radius: 50%; width: 140px; height: 140px; position: absolute; top: 5px; left: 5px; z-index: 1;"></div>
+       <div style="background-color: #fffdd0; border-radius: 50%; width: 130px; height: 130px; position: absolute; top: 0; left: 0; z-index: 2; overflow: hidden;">
+         <img src="./images/resturant.png" alt="Circle Image" style="width: 100%; height: 100%; object-fit: cover;">
+       </div>
+     </div>
+     <h2 class="fw-normal mt-3"> Restaurant</h2>
+     <p>Partner with us to showcase your dishes, reach more customers, and grow your restaurant’s sales across Port Harcourt</p>
+     <p><a class="btn" style="background-color: #d2b48c; color: #5C4033; border: none;" href="#">View details »</a></p>
+   </div>
+ </div>
+
+ </section>
+  <!-- Footer -->  
+ <section id="footer" style="background-color: #fffdd0;">
+      <div class="container mt-5">
+        <footer class="py-5">
+          <div class="row">
+            <div class="col-6 col-md-2 mb-3">
+              <h5>Section</h5>
+               <ul class="nav flex-column">
+                  <li class="nav-item mb-2">
+                   <a href="./index.html"class="nav-link p-0 text-body-secondary">Home</a>
+                  </li>
+                  <li class="nav-item mb-2">
+                   <a href="./about.html"class="nav-link p-0 text-body-secondary">About</a>
+                  </li>
+                   <li class="nav-item mb-2">
+                     <a href="./soup/stew.html"class="nav-link p-0 text-body-secondary">Soup/Stew</a>
+                   </li>
+                   <li class="nav-item mb-2">
+                     <a href="./blog.html"class="nav-link p-0 text-body-secondary">Blog</a>
+                   </li>
+               </ul>
+            </div>
+            <div class="col-md-5 offset-md-1 mb-3">
+              <form> <h5>Subscribe to our newsletter</h5> 
+               <p>Monthly digest of what's new and exciting from us.</p> 
+               <div class="d-flex flex-column flex-sm-row w-100 gap-2"> 
+                 <label for="newsletter1" class="visually-hidden">Email address</label>
+                  <input id="newsletter1" type="email" class="form-control" placeholder="Email address"> 
+                  <button class="btn btn-primary" type="button" >Subscribe</button> 
+               </div>
+              </form> 
+            </div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
+            <p>© 2025 Company, Inc. All rights reserved.</p> 
+            <ul class="list-unstyled d-flex"> 
+             <li class="ms-3">
+               <a class="link-body-emphasis" href="#" aria-label="Instagram">
+                 <svg class="bi" width="24" height="24"><use xlink:href="#instagram"></use></svg>
+               </a>
+             </li> 
+             <li class="ms-3">
+               <a class="link-body-emphasis" href="#" aria-label="Facebook">
+                 <svg class="bi" width="24" height="24" aria-hidden="true">
+                   <use xlink:href="#facebook"></use>
+                 </svg>
+               </a>
+             </li> 
+            </ul> 
+          </div> 
+        </footer>
+      </div>
+ </section>
+</body>
+
+</html>
